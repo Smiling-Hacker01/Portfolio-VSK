@@ -1,0 +1,283 @@
+@import 'tailwindcss' source(none);
+@source '../root.tsx';
+@source '../routes';
+@source '../components/site';
+@source '../content';
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Arial adjusted to Archivo's proportions, so text does not move when the font arrives. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  font-weight: 100 500;
+  size-adjust: 98.6%;
+  ascent-override: 89.2%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 501 900;
+  size-adjust: 95.1%;
+  ascent-override: 92.5%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+
+@theme static {
+  --color-*: initial;
+  --color-ground: #0b0c0f;
+  --color-panel: #14161b;
+  --color-raised: #1f2229;
+  --color-ink: #f3f4f6;
+  --color-ink-soft: #a9aeb8;
+  --color-line: #2a2e37;
+  --color-line-strong: #6c7380;
+  /* One colour for each project. */
+  --color-lilac: #a99cff;
+  --color-violet: #5a4fe0;
+  --color-yellow: #ffd21f;
+  --color-sky: #58a9ff;
+  --color-green: #3ddc97;
+  --color-rose: #ff8299;
+
+  --font-sans: 'Archivo', 'Archivo Fallback', Arial, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-display: clamp(2.625rem, 1.7rem + 3.7vw, 5.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 550;
+  --text-title: clamp(1.875rem, 1.45rem + 1.8vw, 3.25rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 550;
+  --text-heading: clamp(1.3125rem, 1.24rem + 0.3vw, 1.5rem);
+  --text-heading--line-height: 1.25;
+  --text-heading--font-weight: 600;
+  --text-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.45;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+
+  --radius-control: 2px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    /* Keeps anchors and focused elements clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  /* Headings receive focus after navigation for screen readers; they are not controls. */
+  h1:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 0.2rem + 3.6vw, 3rem);
+  }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background-color 150ms, border-color 150ms;
+  }
+
+  /* Keeps text readable over the 3D world without hiding the model beside or above it. */
+  .world-shade {
+    background: linear-gradient(to top, var(--color-ground) 34%, transparent 62%);
+  }
+
+  @media (min-width: 64rem) {
+    .world-shade {
+      background: linear-gradient(to right, var(--color-ground) 26%, transparent 60%);
+    }
+  }
+
+  /* A project's stage. */
+  .panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--color-panel);
+  }
+
+  /*
+   * Raghvi's architecture. Phones read it stage by stage; wide screens see six columns, with
+   * lines drawn behind the boxes in a grid of the same size.
+   */
+  .arch {
+    --arch-row: 6.75rem;
+    position: relative;
+  }
+
+  .arch-lines {
+    display: none;
+  }
+
+  .arch-lines path {
+    fill: none;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .arch-stages {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .arch-nodes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .arch-nodes {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .arch-stages {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+    }
+
+    .arch-name {
+      display: block;
+      height: 1.5rem;
+      padding-inline: 1.125rem;
+    }
+
+    .arch-nodes {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, var(--arch-row));
+      gap: 0;
+      margin-top: 0;
+    }
+
+    .arch-nodes > li {
+      position: relative;
+      grid-row: var(--row);
+      padding: 0.5rem 1.125rem;
+    }
+
+    .arch-lines {
+      display: block;
+      position: absolute;
+      inset: 1.5rem 0 auto;
+      width: 100%;
+      height: calc(var(--arch-row) * 4);
+    }
+
+    .arch-next::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -1.5rem;
+      width: 1.5rem;
+      border-top: 2px solid var(--color-line-strong);
+    }
+  }
+
+  /* A signal that travels along the lines in use. */
+  .arch-lines .arch-pulse {
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 60;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arch-pulse {
+      animation: arch-pulse 2.4s linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-pulse {
+      display: none;
+    }
+  }
+
+  /* Without JavaScript the architecture is a still picture, so nothing should offer to break it. */
+  @media (scripting: none) {
+    .needs-script {
+      display: none;
+    }
+  }
+}
+
+@keyframes arch-pulse {
+  to {
+    stroke-dashoffset: -120.2;
+  }
+}

@@ -81,7 +81,7 @@ export default function Achievements() {
           className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-16"
         >
           <motion.div variants={fadeUp}><StatItem end={100} suffix="+" label="Enterprise Tenants" /></motion.div>
-          <motion.div variants={fadeUp}><StatItem end={400} suffix="K+" label="Users Served" /></motion.div>
+          <motion.div variants={fadeUp}><StatItem end={100} suffix="K+" label="Users Served" /></motion.div>
           <motion.div variants={fadeUp}><StatItem end={50} suffix="K+" label="Transactions / Month" /></motion.div>
         </motion.div>
 
