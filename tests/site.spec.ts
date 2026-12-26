@@ -125,6 +125,10 @@ test('the architecture follows the request and covers for LLM calls that are dow
   await expect(status).toContainText('pattern parsers read the request');
   await page.getByRole('button', { name: 'Reply' }).click();
   await expect(status).toContainText('the next provider answers');
+  // The boxes change colour gradually. Measure contrast once they have settled.
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().filter((one) => one instanceof CSSTransition).map((one) => one.finished)),
+  );
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((violation) => violation.id)).toEqual([]);
 
