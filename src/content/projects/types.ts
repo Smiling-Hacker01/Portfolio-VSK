@@ -1,3 +1,8 @@
+import type { Email } from '../emails';
+
+/** Goes to a page, or starts an email to me. */
+export type ProjectLink = { label: string } & ({ href: string } | { email: Email });
+
 export type Project = {
   slug: string;
   /** What it does for the person using it, not the product name. */
@@ -11,7 +16,7 @@ export type Project = {
   approvedToPublish: boolean;
   technologies: string[];
   /** The first link is the main action. */
-  links: { label: string; href: string }[];
+  links: ProjectLink[];
   /** A short promotional film, shown instead of the architecture diagram. */
   film?: { src: string; poster: string };
   screens?: { src: string; title: string; text: string }[];

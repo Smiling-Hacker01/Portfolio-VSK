@@ -1,7 +1,9 @@
 import { useLocation, type MetaArgs } from 'react-router';
 import { Architecture } from '../components/site/Architecture';
+import { EmailLink } from '../components/site/EmailLink';
 import { profile } from '../content/profile';
 import { projectAt, projectPath } from '../content/projects';
+import type { ProjectLink } from '../content/projects/types';
 import { pageMeta } from '../lib/site';
 
 export function meta({ location }: MetaArgs) {
@@ -11,6 +13,18 @@ export function meta({ location }: MetaArgs) {
     description: project.summary,
     path: projectPath(project),
   });
+}
+
+function ProjectButton({ link, className }: { link: ProjectLink; className: string }) {
+  return 'email' in link ? (
+    <EmailLink email={link.email} className={className}>
+      {link.label}
+    </EmailLink>
+  ) : (
+    <a href={link.href} className={className}>
+      {link.label}
+    </a>
+  );
 }
 
 export default function CaseStudy() {
@@ -31,9 +45,7 @@ export default function CaseStudy() {
             {project.headline}
           </h1>
           <p className="mt-6 max-w-[58ch] text-lead text-ink-soft lg:mt-10">{project.summary}</p>
-          <a href={project.links[0].href} className="button mt-8 bg-ink text-ground hover:bg-yellow">
-            {project.links[0].label}
-          </a>
+          <ProjectButton link={project.links[0]} className="button mt-8 bg-ink text-ground hover:bg-yellow" />
           <div className="mt-14">
             {project.film ? (
               <video
@@ -111,10 +123,8 @@ export default function CaseStudy() {
           </dl>
           <ul className="flex flex-wrap gap-3 border-t border-line pt-6">
             {project.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="button border border-line-strong hover:border-ink">
-                  {link.label}
-                </a>
+              <li key={link.label}>
+                <ProjectButton link={link} className="button border border-line-strong hover:border-ink" />
               </li>
             ))}
           </ul>

@@ -1,9 +1,11 @@
+import { emails } from '../../content/emails';
 import { experience } from '../../content/experience';
 import { profile } from '../../content/profile';
 import { services } from '../../content/services';
+import { EmailLink } from './EmailLink';
 
 const facts = [
-  ['Currently', `Software Engineer at ${experience[0].company}`],
+  ['Currently', `${experience[0].title} at ${experience[0].company}`],
   ['Core technologies', 'TypeScript, Node.js, Python, PostgreSQL, React'],
   ['Also works with', 'FastAPI, React Native, Kotlin, AI/LLM integrations'],
   ['Independent products', 'Raghvi and The Secret Space'],
@@ -25,12 +27,9 @@ export function WaysToWork() {
             </li>
           ))}
         </ul>
-        <a
-          href={`mailto:${profile.email}?subject=${encodeURIComponent('A project for you')}`}
-          className="button mt-6 bg-ground text-ink hover:bg-raised"
-        >
+        <EmailLink email={emails.project} className="button mt-6 bg-ground text-ink hover:bg-raised">
           Tell me about your project
-        </a>
+        </EmailLink>
       </section>
 
       <section className="panel flex flex-col p-6 py-10 sm:p-12 lg:col-span-5">
@@ -51,12 +50,9 @@ export function WaysToWork() {
           <a href={profile.resume} className="button bg-ink text-ground hover:bg-yellow">
             Read my resume
           </a>
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent('A role for you')}`}
-            className="button border border-line-strong hover:border-ink"
-          >
+          <EmailLink email={emails.role} className="button border border-line-strong hover:border-ink">
             Discuss a role
-          </a>
+          </EmailLink>
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { profile } from '../profile';
+import { emails } from '../emails';
 import type { Project } from './types';
 
 // Checked against Smiling-Hacker01/Raghvi-V2, main branch, 26 December 2026.
@@ -15,7 +15,7 @@ export const raghvi: Project = {
   approvedToPublish: true,
   technologies: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'LLM APIs', 'Kotlin', 'Jetpack Compose', 'Docker'],
   links: [
-    { label: 'Ask to try Raghvi', href: `mailto:${profile.email}?subject=${encodeURIComponent('I would like to try Raghvi')}` },
+    { label: 'Ask to try Raghvi', email: emails.raghvi },
     { label: 'Source on GitHub', href: 'https://github.com/Smiling-Hacker01/Raghvi-V2' },
   ],
   features: [

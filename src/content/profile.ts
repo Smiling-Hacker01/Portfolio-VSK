@@ -6,7 +6,7 @@ type Profile = {
   description: string;
   location: string;
   /** Public contact address. The contact section shows it once it is set. */
-  email?: string;
+  email: string;
   github: string;
   linkedin: string;
   resume: string;

@@ -116,7 +116,7 @@ test('the 3D world ends before the next section', async ({ page }) => {
 
 test('the architecture follows the request and covers for LLM calls that are down', async ({ page }) => {
   await page.goto('/work/raghvi', { waitUntil: 'networkidle' });
-  const status = page.locator('[aria-live]');
+  const status = page.locator('figure [aria-live]');
   await expect(status).toHaveText('The event, Meet link and invite go out when you confirm.');
 
   await page.getByRole('button', { name: 'Ask about mail' }).click();
@@ -130,6 +130,28 @@ test('the architecture follows the request and covers for LLM calls that are dow
 
   await page.getByRole('button', { name: 'Intent' }).click();
   await expect(status).not.toContainText('pattern parsers');
+});
+
+test('an email button starts a message to me', async ({ page }) => {
+  for (const [path, button, words] of [
+    ['/', 'Tell me about your project', 'talk about a project'],
+    ['/', 'Discuss a role', 'discuss a role'],
+    ['/work/raghvi', 'Ask to try Raghvi', 'try Raghvi'],
+  ]) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await page.getByRole('link', { name: button }).first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    const href = await dialog.getByRole('link', { name: 'Gmail' }).getAttribute('href');
+    const message = new URL(href!).searchParams;
+    expect(message.get('to')).toContain('@');
+    expect(message.get('su')).toBeTruthy();
+    expect(message.get('body')).toContain(words);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((violation) => violation.id)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
 });
 
 test('the first Tab stop is a visible skip link', async ({ page }) => {

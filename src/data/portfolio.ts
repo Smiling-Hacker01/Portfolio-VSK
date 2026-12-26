@@ -67,7 +67,7 @@ export const workExperience: WorkExperience = {
   subtitle: "WHERE I'VE BUILT THINGS THAT MATTER",
   experiences: [
     {
-      role: "Software Developer",
+      role: "Software Engineer",
       company: "Matchbest Software",
       companyUrl: "#",
       date: "Dec 2025 – Present · Onsite",
