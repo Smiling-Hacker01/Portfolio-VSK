@@ -305,7 +305,7 @@ export const projects: ProjectsSection = {
       desc: "Voice-first personal assistant for Android that understands everyday requests in Hindi, English, and Hinglish. A working Android app and FastAPI backend handle alarms, mail, calendar, meetings, WhatsApp drafts, tasks, and memory. In active development.",
       bullets: [
         "Built a two-stage request pipeline: a structured Gemini call turns speech into one typed action, and code validates it before anything runs. Pattern parsers take over if the model is unavailable.",
-        "Kept every change under the user's control: actions appear on a card and run only after confirmation, unclear times are asked about, and message text must be the user's own words.",
+        "Kept the user in control: calendar changes and WhatsApp messages wait for confirmation, unclear times are asked about, and message text must be the user's own words.",
         "Developed the Android app in Kotlin and Jetpack Compose with streamed voice replies, and the backend in Python 3.13 with FastAPI, async SQLAlchemy, and PostgreSQL with pgvector for recalling memories by meaning.",
         "Added automatic failover across AI providers, CI for both the backend and the Android app, and 15 architecture decision records covering memory, privacy, security, and deployment.",
       ],
