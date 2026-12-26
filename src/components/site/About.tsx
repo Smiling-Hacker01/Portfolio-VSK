@@ -15,7 +15,7 @@ export function About() {
           arrives twice, when a service it depends on goes quiet.
         </p>
         <p className="mt-4 max-w-[52ch] text-ink-soft">
-          By day I design and build backends at Matchbest Software. The rest of the time I build my own products, where
+          By day I design and build software at Matchbest Software. The rest of the time I build my own products, where
           I am also the designer, the app developer and the first user.
         </p>
         <a href="#contact" className="button mt-6 bg-yellow text-ground hover:bg-ink">
