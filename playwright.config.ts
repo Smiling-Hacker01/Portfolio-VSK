@@ -6,7 +6,9 @@ const baseURL = 'http://127.0.0.1:4173';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  workers: 3,
+  // CI machines draw the 3D world on a small processor, so they run one page at a time.
+  workers: process.env.CI ? 1 : 3,
+  timeout: process.env.CI ? 60_000 : 30_000,
   forbidOnly: Boolean(process.env.CI),
   use: {
     baseURL,

@@ -40,6 +40,8 @@ export function createWorld(canvas: HTMLCanvasElement, sections: HTMLElement[]) 
   const isOversized = !isSlow && !isSmall && devicePixelRatio < 1.6;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isOversized && !isSlow, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(isSlow ? 1 : isOversized ? 2 : Math.min(devicePixelRatio, 2));
+  // Reading back shader errors makes the page wait for the graphics driver.
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
   renderer.shadowMap.enabled = !isSlow;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
