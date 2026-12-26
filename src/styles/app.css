@@ -1,0 +1,138 @@
+@import 'tailwindcss' source(none);
+@source '../root.tsx';
+@source '../routes';
+@source '../components/site';
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('@fontsource-variable/martian-mono/files/martian-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Arial adjusted to Archivo's proportions, so text does not move when the font arrives. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  font-weight: 100 500;
+  size-adjust: 98.6%;
+  ascent-override: 89.2%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 501 900;
+  size-adjust: 95.1%;
+  ascent-override: 92.5%;
+  descent-override: 22.1%;
+  line-gap-override: 0%;
+}
+
+@theme static {
+  --color-*: initial;
+  --color-paper: #f6f7f5;
+  --color-shade: #eceeeb;
+  --color-ink: #16181a;
+  --color-ink-soft: #4c5257;
+  --color-ink-quiet: #646b70;
+  --color-line: #d3d7d3;
+  --color-line-strong: #7a8287;
+  --color-blue: #1f4fd8;
+  /* Failure paths in diagrams only. */
+  --color-rust: #a13d12;
+
+  --font-sans: 'Archivo', 'Archivo Fallback', Arial, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-display: clamp(2.25rem, 1.51rem + 3.3vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+  --text-title: clamp(1.75rem, 1.38rem + 1.65vw, 2.75rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.01em;
+  --text-title--font-weight: 600;
+  --text-heading: clamp(1.3125rem, 1.24rem + 0.3vw, 1.5rem);
+  --text-heading--line-height: 1.25;
+  --text-heading--font-weight: 600;
+  --text-lead: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-lead--line-height: 1.45;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.1vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.45;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+
+  --radius-control: 2px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    /* Keeps anchors and focused elements clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+
+  /* Headings receive focus after navigation for screen readers; they are not controls. */
+  h1:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 0.2rem + 3.6vw, 3rem);
+  }
+
+  .link {
+    color: var(--color-blue);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
