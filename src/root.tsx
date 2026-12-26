@@ -11,7 +11,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#f6f7f5" />
+        <meta name="theme-color" content="#0b0c0f" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="preload" href={archivo} as="font" type="font/woff2" crossOrigin="anonymous" />
         <Meta />
@@ -46,7 +46,7 @@ export default function Root() {
     <>
       <a
         href="#main"
-        className="absolute top-2 left-2 z-20 -translate-y-24 bg-blue px-4 py-3 text-paper focus:translate-y-0"
+        className="absolute top-2 left-2 z-20 -translate-y-24 bg-yellow px-4 py-3 font-semibold text-ground focus:translate-y-0"
       >
         Skip to content
       </a>

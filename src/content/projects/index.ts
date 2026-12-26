@@ -1,8 +1,9 @@
 import { raghvi } from './raghvi';
+import { secretSpace } from './secret-space';
 import type { Project } from './types';
 
 /** Display order. */
-const projects: Project[] = [raghvi];
+const projects: Project[] = [raghvi, secretSpace];
 
 export const publishedProjects = projects.filter((project) => project.approvedToPublish);
 

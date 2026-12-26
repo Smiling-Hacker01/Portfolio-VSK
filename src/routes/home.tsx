@@ -1,7 +1,12 @@
-import { Link } from 'react-router';
+import { Hero } from '../components/site/Hero';
+import { LiveSites, SelectedWork } from '../components/site/SelectedWork';
+import { About } from '../components/site/About';
+import { WaysToWork } from '../components/site/WaysToWork';
+import { World } from '../components/site/world/World';
+import { capabilities } from '../content/capabilities';
+import { education } from '../content/education';
 import { experience } from '../content/experience';
 import { profile } from '../content/profile';
-import { projectPath, publishedProjects } from '../content/projects';
 import { absoluteUrl, pageMeta } from '../lib/site';
 
 export function meta() {
@@ -30,65 +35,65 @@ export function meta() {
 
 export default function Home() {
   return (
-    <div className="page">
-      <section className="pt-12 md:pt-24">
-        <h1 tabIndex={-1} className="max-w-[18ch] text-display">
-          {profile.statement}
-        </h1>
-        <p className="mt-6 max-w-[42ch] text-lead text-ink-soft">{profile.now}</p>
-        <p className="mt-8">
-          <Link
-            to="/#work"
-            className="inline-flex min-h-12 items-center rounded-control bg-blue px-6 font-semibold text-paper hover:bg-ink"
-          >
-            See the work
-          </Link>
-        </p>
+    <>
+      <World>
+        <Hero />
+        <SelectedWork />
+        <LiveSites />
+        <About />
+      </World>
+
+      <WaysToWork />
+
+      <section id="experience">
+        <div className="page py-16 lg:py-28">
+          <h2 className="text-title">Experience</h2>
+          <ol className="mt-10 lg:mt-14">
+            {experience.map((role) => (
+              <li key={role.company} className="border-t border-line-strong py-8 lg:grid lg:grid-cols-12 lg:gap-8">
+                <h3 className="text-title lg:col-span-6">
+                  {role.company}
+                  <span className="block text-ink-soft">{role.title}</span>
+                </h3>
+                <p className="mt-3 max-w-[52ch] text-ink-soft lg:col-span-4 lg:mt-2">{role.summary}</p>
+                <p className="mt-3 text-small text-ink-soft tabular-nums lg:col-span-2 lg:mt-3">
+                  <time dateTime={role.start.iso}>{role.start.label}</time> to{' '}
+                  {role.end ? <time dateTime={role.end.iso}>{role.end.label}</time> : 'present'}
+                  <br />
+                  {role.place}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section id="work" className="pt-24 md:pt-36">
-        <h2 className="text-title">Selected work</h2>
-        <ul className="mt-8 md:mt-12">
-          {publishedProjects.map((project) => (
-            <li key={project.slug} className="border-t border-line-strong pt-6 md:grid md:grid-cols-12 md:gap-8">
-              <div className="md:col-span-7">
-                <h3 className="text-title">
-                  <Link to={projectPath(project)} className="hover:text-blue">
-                    {project.headline}
-                  </Link>
-                </h3>
-                <p className="mt-4 max-w-[60ch]">{project.summary}</p>
-              </div>
-              <p className="mt-4 text-small text-ink-soft md:col-span-4 md:col-start-9 md:mt-2">
-                {project.name}. {project.status}.<br />
-                {project.period}
-              </p>
-            </li>
-          ))}
-        </ul>
+      <section>
+        <div className="page grid gap-x-8 gap-y-16 py-16 lg:grid-cols-12 lg:py-28">
+          <div className="lg:col-span-7">
+            <h2 className="text-title">What I work with</h2>
+            <dl className="mt-10">
+              {capabilities.map(({ area, items }) => (
+                <div key={area} className="border-t border-line py-4 sm:grid sm:grid-cols-[11rem_1fr] sm:gap-4">
+                  <dt className="font-semibold">{area}</dt>
+                  <dd className="text-ink-soft">{items}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-9">
+            <h2 className="text-title">Education and awards</h2>
+            <ul className="mt-10">
+              {education.map(({ title, detail }) => (
+                <li key={title} className="border-t border-line py-4">
+                  <span className="block font-semibold">{title}</span>
+                  <span className="text-ink-soft">{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
-
-      <section id="experience" className="pt-24 md:pt-36">
-        <h2 className="text-title">Experience</h2>
-        <ol className="mt-8 md:mt-12">
-          {experience.map((role) => (
-            <li key={role.company} className="border-t border-line py-6 md:grid md:grid-cols-12 md:gap-8">
-              <p className="text-small text-ink-soft tabular-nums md:col-span-3 md:mt-1">
-                <time dateTime={role.start.iso}>{role.start.label}</time> to{' '}
-                {role.end ? <time dateTime={role.end.iso}>{role.end.label}</time> : 'present'}
-                <br />
-                {role.place}
-              </p>
-              <div className="mt-3 md:col-span-7 md:mt-0">
-                <h3 className="text-heading">
-                  {role.title}, {role.company}
-                </h3>
-                <p className="mt-2 max-w-[60ch]">{role.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </div>
+    </>
   );
 }

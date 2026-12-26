@@ -2,6 +2,7 @@ type Profile = {
   name: string;
   statement: string;
   now: string;
+  focus: string;
   description: string;
   location: string;
   /** Public contact address. The contact section shows it once it is set. */
@@ -13,10 +14,12 @@ type Profile = {
 
 export const profile: Profile = {
   name: 'Vishal Singh Kushwaha',
-  statement: 'I build backends that hold up when requests collide, jobs finish late and providers go down.',
-  now: 'Software Developer at Matchbest Software. Outside work I am building Raghvi, a voice assistant for Android.',
+  // The hard space keeps the second “I” with its sentence.
+  statement: 'I build software. I\u00a0bring ideas to life.',
+  now: 'I’m Vishal, a software engineer building products across web, app, backend and AI, from architecture to deployment.',
+  focus: 'Software Engineering · AI · Product Building',
   description:
-    'Vishal Singh Kushwaha is a software engineer working on backend and AI systems with TypeScript, Python and PostgreSQL.',
+    'Vishal Singh Kushwaha is a software engineer building products across web, app, backend and AI, from a multi-tenant billing platform to an AI voice assistant.',
   location: 'Ghaziabad, India',
   email: 'kushwahavishal311@gmail.com',
   github: 'https://github.com/Smiling-Hacker01',

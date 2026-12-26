@@ -10,8 +10,11 @@ const types = {
   '.css': 'text/css',
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
+  '.mp4': 'video/mp4',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.webp': 'image/webp',
   '.woff2': 'font/woff2',
   '.xml': 'application/xml',
 };
@@ -33,7 +36,7 @@ createServer((request, response) => {
   const found = findFile(pathname);
   const file = found ?? join(root, '404.html');
   const headers = { 'Content-Type': types[extname(file)] ?? 'application/octet-stream' };
-  const gzip = extname(file) !== '.woff2' && /\bgzip\b/.test(request.headers['accept-encoding'] ?? '');
+  const gzip = !['.mp4', '.png', '.webp', '.woff2'].includes(extname(file)) && /\bgzip\b/.test(request.headers['accept-encoding'] ?? '');
   if (gzip) headers['Content-Encoding'] = 'gzip';
   response.writeHead(found ? 200 : 404, headers);
   const body = createReadStream(file);

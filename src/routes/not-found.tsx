@@ -7,7 +7,7 @@ export function meta() {
 
 export default function NotFound() {
   return (
-    <div className="page pt-12 md:pt-24">
+    <div className="page py-16 lg:py-28">
       <h1 tabIndex={-1} className="text-display">
         This page does not exist
       </h1>

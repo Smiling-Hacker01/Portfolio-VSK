@@ -12,9 +12,9 @@ export function SiteHeader() {
   const menu = useRef<HTMLDivElement>(null);
 
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-paper">
+    <header className="sticky top-0 z-10 bg-ground">
       <div className="page flex min-h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex min-h-11 items-center font-semibold hover:text-blue">
+        <Link to="/" className="flex min-h-11 items-center font-semibold hover:underline">
           {profile.name}
         </Link>
 
@@ -22,7 +22,7 @@ export function SiteHeader() {
           <ul className="hidden gap-6 md:flex">
             {links.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="flex min-h-11 items-center hover:text-blue">
+                <Link to={link.to} className="flex min-h-11 items-center hover:underline">
                   {link.label}
                 </Link>
               </li>
@@ -36,7 +36,7 @@ export function SiteHeader() {
           <button
             type="button"
             popoverTarget="site-menu"
-            className="flex min-h-11 cursor-pointer items-center px-2 font-semibold hover:text-blue md:hidden"
+            className="flex min-h-11 cursor-pointer items-center px-2 font-semibold hover:underline md:hidden"
           >
             Menu
           </button>
@@ -44,7 +44,7 @@ export function SiteHeader() {
             ref={menu}
             id="site-menu"
             popover="auto"
-            className="fixed inset-x-0 top-16 bottom-auto m-0 w-full max-w-none border-b border-line-strong bg-paper text-ink md:hidden"
+            className="fixed inset-x-0 top-16 bottom-auto m-0 w-full max-w-none bg-raised text-ink md:hidden"
           >
             <ul className="page py-4">
               {links.map((link) => (
@@ -52,7 +52,7 @@ export function SiteHeader() {
                   <Link
                     to={link.to}
                     onClick={() => menu.current?.hidePopover()}
-                    className="flex min-h-14 items-center text-heading hover:text-blue"
+                    className="flex min-h-14 items-center text-heading hover:underline"
                   >
                     {link.label}
                   </Link>

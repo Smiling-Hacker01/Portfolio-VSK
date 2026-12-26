@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/work/raghvi'];
+const pages = ['/', '/work/raghvi', '/work/secret-space'];
 
 for (const path of [...pages, '/no-such-page']) {
   test(`${path} is accessible, self-contained and free of errors`, async ({ page }) => {
@@ -71,7 +71,7 @@ test('robots.txt and sitemap.xml are real files', async ({ request }) => {
 test('the first phone screen shows the role and the main action', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('/');
-  await expect(page.getByText('Software Developer at Matchbest Software.')).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText('a software engineer')).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', { name: 'See the work' })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', { name: 'Resume' }).first()).toBeInViewport({ ratio: 1 });
 });
@@ -96,9 +96,40 @@ test('the phone menu opens, closes with Escape and leads to a section', async ({
 
 test('opening a case study moves focus to its heading', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
-  await page.getByRole('link', { name: 'An assistant that asks before it acts' }).click();
+  await page.getByRole('link', { name: 'Meet Raghvi' }).click();
   await expect(page).toHaveURL('/work/raghvi');
   await expect(page.locator('h1')).toBeFocused();
+});
+
+test('the 3D world draws', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('canvas')).toHaveCSS('opacity', '1', { timeout: 15_000 });
+});
+
+test('the 3D world ends before the next section', async ({ page }) => {
+  await page.goto('/');
+  const heading = page.getByRole('heading', { name: 'Have an idea? Let’s build it.' });
+  await heading.evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - 200));
+  const [canvas, title] = [await page.locator('canvas').boundingBox(), await heading.boundingBox()];
+  expect(canvas!.y + canvas!.height).toBeLessThanOrEqual(title!.y);
+});
+
+test('the architecture follows the request and covers for LLM calls that are down', async ({ page }) => {
+  await page.goto('/work/raghvi', { waitUntil: 'networkidle' });
+  const status = page.locator('[aria-live]');
+  await expect(status).toHaveText('The event, Meet link and invite go out when you confirm.');
+
+  await page.getByRole('button', { name: 'Ask about mail' }).click();
+  await expect(status).toContainText('real inbox');
+  await page.getByRole('button', { name: 'Intent' }).click();
+  await expect(status).toContainText('pattern parsers read the request');
+  await page.getByRole('button', { name: 'Reply' }).click();
+  await expect(status).toContainText('the next provider answers');
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((violation) => violation.id)).toEqual([]);
+
+  await page.getByRole('button', { name: 'Intent' }).click();
+  await expect(status).not.toContainText('pattern parsers');
 });
 
 test('the first Tab stop is a visible skip link', async ({ page }) => {
@@ -117,12 +148,15 @@ test('Archivo loads', async ({ page }) => {
   expect(loaded).toContain('Archivo');
 });
 
-test('JavaScript stays within the 110 KB budget', () => {
+test('JavaScript stays within budget, with the 3D world loaded separately', () => {
   const assets = 'build/client/assets';
-  const total = readdirSync(assets)
-    .filter((file) => file.endsWith('.js'))
-    .reduce((sum, file) => sum + gzipSync(readFileSync(`${assets}/${file}`)).length, 0);
-  expect(total / 1024).toBeLessThan(110);
+  const size = (files: string[]) =>
+    files.reduce((sum, file) => sum + gzipSync(readFileSync(`${assets}/${file}`)).length, 0) / 1024;
+  const scripts = readdirSync(assets).filter((file) => file.endsWith('.js'));
+  const world = scripts.filter((file) => file.startsWith('scene-'));
+  expect(world).toHaveLength(1);
+  expect(size(world)).toBeLessThan(200);
+  expect(size(scripts.filter((file) => !world.includes(file)))).toBeLessThan(115);
 });
 
 test.describe('without JavaScript', () => {
@@ -133,7 +167,7 @@ test.describe('without JavaScript', () => {
     await page.getByRole('button', { name: 'Menu' }).click();
     await expect(page.locator('#site-menu')).toBeVisible();
     await page.keyboard.press('Escape');
-    await page.getByRole('link', { name: 'An assistant that asks before it acts' }).click();
-    await expect(page.locator('h1')).toHaveText('An assistant that asks before it acts');
+    await page.getByRole('link', { name: 'Meet Raghvi' }).click();
+    await expect(page.locator('h1')).toHaveText('Your voice. Your assistant. Your world.');
   });
 });

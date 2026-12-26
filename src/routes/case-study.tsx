@@ -1,4 +1,5 @@
 import { useLocation, type MetaArgs } from 'react-router';
+import { Architecture } from '../components/site/Architecture';
 import { profile } from '../content/profile';
 import { projectAt, projectPath } from '../content/projects';
 import { pageMeta } from '../lib/site';
@@ -6,7 +7,7 @@ import { pageMeta } from '../lib/site';
 export function meta({ location }: MetaArgs) {
   const project = projectAt(location.pathname);
   return pageMeta({
-    title: `${project.headline}, ${profile.name}`,
+    title: `${project.headline.replaceAll('\u00a0', ' ')}, ${profile.name}`,
     description: project.summary,
     path: projectPath(project),
   });
@@ -23,45 +24,101 @@ export default function CaseStudy() {
   ];
 
   return (
-    <article className="page pt-12 md:pt-24">
-      <h1 tabIndex={-1} className="max-w-[18ch] text-display">
-        {project.headline}
-      </h1>
+    <article>
+      <header className="border-b border-line">
+        <div className="page pt-8 pb-14 lg:pt-16 lg:pb-20">
+          <h1 tabIndex={-1} className="max-w-[12em] text-display">
+            {project.headline}
+          </h1>
+          <p className="mt-6 max-w-[58ch] text-lead text-ink-soft lg:mt-10">{project.summary}</p>
+          <a href={project.links[0].href} className="button mt-8 bg-ink text-ground hover:bg-yellow">
+            {project.links[0].label}
+          </a>
+          <div className="mt-14">
+            {project.film ? (
+              <video
+                src={project.film.src}
+                poster={project.film.poster}
+                width={848}
+                height={478}
+                controls
+                playsInline
+                preload="none"
+                aria-label={`Promotional film for ${project.name}, without spoken words`}
+                className="h-auto w-full rounded-3xl bg-panel"
+              />
+            ) : (
+              <Architecture />
+            )}
+          </div>
+        </div>
+      </header>
 
-      <div className="mt-8 md:mt-12 md:grid md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-7">
-          <p className="max-w-[58ch] text-lead">{project.summary}</p>
-          <ul className="mt-6 flex flex-wrap gap-x-8">
+      {project.screens && (
+        <section aria-label="Inside the app" className="page grid grid-cols-2 gap-x-4 gap-y-12 pt-16 lg:grid-cols-4 lg:gap-x-8 lg:pt-28">
+          {project.screens.map((screen, index) => (
+            <figure key={screen.title} className={index % 2 ? 'lg:mt-16' : ''}>
+              <img
+                src={screen.src}
+                alt={`${screen.title} screen in ${project.name}`}
+                width={540}
+                height={1176}
+                loading="lazy"
+                className="h-auto w-full rounded-3xl border border-line lg:rounded-[2rem]"
+              />
+              <figcaption className="mt-5">
+                <h2 className="text-heading">{screen.title}</h2>
+                <p className="mt-1 text-ink-soft">{screen.text}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
+
+      {project.features && (
+        <section aria-label="What it does" className="page grid gap-4 pt-16 sm:grid-cols-2 lg:grid-cols-3 lg:pt-28">
+          {project.features.map((feature) => (
+            <div key={feature.title} className="panel p-6 sm:p-8">
+              <h2 className="text-heading text-lilac">{feature.title}</h2>
+              <p className="mt-3">{feature.text}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <div className="page py-16 lg:grid lg:grid-cols-12 lg:gap-8 lg:py-28">
+        <div className="lg:col-span-7">
+          <h2 className="text-title">{project.pointsTitle}</h2>
+          {project.points.map((point) => (
+            <section key={point.title} className="mt-10 max-w-[60ch]">
+              <h3 className="text-heading">{point.title}</h3>
+              <p className="mt-2 text-lead text-ink-soft">{point.text}</p>
+            </section>
+          ))}
+          <section className="mt-10 max-w-[60ch]">
+            <h3 className="text-heading">Where it stands today</h3>
+            <p className="mt-2 text-lead text-ink-soft">{project.limits}</p>
+          </section>
+        </div>
+        <div className="mt-14 lg:col-span-4 lg:col-start-9 lg:mt-2">
+          <dl>
+            {facts.map(([term, value]) => (
+              <div key={term} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-line py-3">
+                <dt className="text-ink-soft">{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="flex flex-wrap gap-3 border-t border-line pt-6">
             {project.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="link flex min-h-11 items-center">
+                <a href={link.href} className="button border border-line-strong hover:border-ink">
                   {link.label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <dl className="mt-8 text-small md:col-span-4 md:col-start-9 md:mt-0">
-          {facts.map(([term, value]) => (
-            <div key={term} className="grid grid-cols-[6rem_1fr] gap-4 border-t border-line py-3">
-              <dt className="text-ink-soft">{term}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      <div className="max-w-[65ch]">
-        {project.points.map((point) => (
-          <section key={point.title} className="mt-12 md:mt-16">
-            <h2 className="text-heading">{point.title}</h2>
-            <p className="mt-3">{point.text}</p>
-          </section>
-        ))}
-        <section className="mt-12 md:mt-16">
-          <h2 className="text-heading">What is not finished</h2>
-          <p className="mt-3">{project.limits}</p>
-        </section>
       </div>
     </article>
   );

@@ -1,18 +1,50 @@
+import { profile } from '../profile';
 import type { Project } from './types';
 
-// Checked against Smiling-Hacker01/Raghvi-V2, main branch, 23 December 2026.
+// Checked against Smiling-Hacker01/Raghvi-V2, main branch, 26 December 2026.
 export const raghvi: Project = {
   slug: 'raghvi',
-  headline: 'An assistant that asks before it acts',
+  // The hard spaces keep each short sentence on one line.
+  headline: 'Your\u00a0voice. Your\u00a0assistant. Your\u00a0world.',
   name: 'Raghvi',
   summary:
-    'Raghvi is a voice-first assistant for Android that understands Hindi, English and Hinglish. It handles alarms, mail, calendar, meetings and WhatsApp drafts, and any change runs only after you confirm it.',
-  role: 'Design, backend and Android app',
+    'Meet Raghvi. An AI-powered personal assistant for Android, designed to understand you, remember what matters, and help you manage everyday life through natural conversations in Hindi, English, and Hinglish.',
+  role: 'Product, backend and Android app',
   period: 'June 2026 to present',
   status: 'In development',
   approvedToPublish: true,
-  technologies: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Gemini', 'Kotlin', 'Jetpack Compose', 'Docker'],
-  links: [{ label: 'Source on GitHub', href: 'https://github.com/Smiling-Hacker01/Raghvi-V2' }],
+  technologies: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'LLM APIs', 'Kotlin', 'Jetpack Compose', 'Docker'],
+  links: [
+    { label: 'Ask to try Raghvi', href: `mailto:${profile.email}?subject=${encodeURIComponent('I would like to try Raghvi')}` },
+    { label: 'Source on GitHub', href: 'https://github.com/Smiling-Hacker01/Raghvi-V2' },
+  ],
+  features: [
+    {
+      title: 'Context-aware AI conversations',
+      text: 'Understands conversations and uses relevant context instead of treating every interaction as a new one.',
+    },
+    {
+      title: 'Personal scheduling',
+      text: 'Designed to help organize meetings, calendar events and reminders. “Kal shaam 4 baje Rahul ke saath meeting rakh do” creates the event, the Google Meet link and the invite, once you confirm.',
+    },
+    {
+      title: 'Communication assistance',
+      text: 'Helps manage email conversations and prepare messages for WhatsApp. Raghvi finds the contact, writes your words and leaves the last tap to you.',
+    },
+    {
+      title: 'Natural voice interaction',
+      text: 'Built for natural voice experiences across Hindi, English and Hinglish. Numbers, times and dates are said the way people say them.',
+    },
+    {
+      title: 'Your whole day',
+      text: 'A morning briefing, your tasks and your reminders in one view, with a push notification when something is due.',
+    },
+    {
+      title: 'Memory',
+      text: 'It remembers what you tell it and recalls it by meaning. Sensitive facts are kept only if you say yes.',
+    },
+  ],
+  pointsTitle: 'How I built it',
   points: [
     {
       title: 'Understand first, then act',
@@ -20,7 +52,7 @@ export const raghvi: Project = {
     },
     {
       title: 'Ask when something is unclear',
-      text: 'An alarm without morning or evening is a question, not a guess. A WhatsApp draft has to be the words the user actually said.',
+      text: 'A meeting at “6 baje” without morning or evening is a question, not a guess. A WhatsApp draft has to be the words the user actually said.',
     },
     {
       title: 'Keep working when a provider fails',

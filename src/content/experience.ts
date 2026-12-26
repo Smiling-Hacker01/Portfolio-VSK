@@ -13,7 +13,7 @@ export const experience: Role[] = [
     company: 'Matchbest Software',
     start: { iso: '2025-12', label: 'Dec 2025' },
     place: 'Onsite',
-    summary: 'Backend work on billing, payments, event processing, content moderation and high-traffic data paths.',
+    summary: 'Billing, payments, a multi-tenant streaming platform, event processing, content moderation and high-traffic data paths.',
   },
   {
     title: 'Full Stack Developer Intern',
