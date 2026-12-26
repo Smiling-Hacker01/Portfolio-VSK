@@ -18,16 +18,29 @@ const places = {
 const live = { at: new THREE.Vector3(4.9, 0, -4.9), look: [1, 0.12, 0.9], height: 2.1, distance: 7.6, phone: 10.6 } as const;
 const about = { at: new THREE.Vector3(0, 0, 0), look: [0.88, 0.1, 1], height: 2.2, distance: 7 } as const;
 
+/** Whether the browser would draw 3D on the processor, which is many times slower than a graphics card. */
+function hasNoGraphicsCard() {
+  const context = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+  if (!context) return true;
+  // Some browsers do not report this themselves, but the name of the renderer tells.
+  const info = context.getExtension('WEBGL_debug_renderer_info');
+  const name = String(context.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : context.RENDERER));
+  context.getExtension('WEBGL_lose_context')?.loseContext();
+  return /swiftshader|llvmpipe|softpipe|basic render/i.test(name);
+}
+
 /** Builds the world in the canvas. `sections` are the parts of the page the camera travels between. */
 export function createWorld(canvas: HTMLCanvasElement, sections: HTMLElement[]) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSlow = hasNoGraphicsCard();
+  // Without movement the world is only drawn when the page scrolls.
+  const still = isSlow || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSmall = matchMedia('(max-width: 63.99rem)').matches;
   // Ordinary wide screens are drawn at twice their size, which keeps the small text in the models sharp
   // and smooths edges too. That costs less than antialiasing, so they do not need both.
-  const isOversized = !isSmall && devicePixelRatio < 1.6;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isOversized, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(isOversized ? 2 : Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
+  const isOversized = !isSlow && !isSmall && devicePixelRatio < 1.6;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isOversized && !isSlow, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(isSlow ? 1 : isOversized ? 2 : Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = !isSlow;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -195,7 +208,11 @@ export function createWorld(canvas: HTMLCanvasElement, sections: HTMLElement[]) 
   if (still) {
     const redraw = () => draw(4, 0);
     addEventListener('scroll', redraw, { passive: true });
+    // The pictures and the font arrive after the first drawing.
+    THREE.DefaultLoadingManager.onLoad = redraw;
+    document.fonts.ready.then(redraw, () => {});
     return () => {
+      THREE.DefaultLoadingManager.onLoad = () => {};
       removeEventListener('scroll', redraw);
       cleanup();
     };
