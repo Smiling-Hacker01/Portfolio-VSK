@@ -13,6 +13,12 @@ import secretVault from '../../../assets/work/secret-vault.webp';
 import streamplayHome from '../../../assets/work/streamplay-home.webp';
 import streamplaySeries from '../../../assets/work/streamplay-series.webp';
 import streamplayShow from '../../../assets/work/streamplay-show.webp';
+import telemedicineAdmin from '../../../assets/work/telemedicine-admin.webp';
+import telemedicineAppointments from '../../../assets/work/telemedicine-appointments.webp';
+import telemedicineDoctor from '../../../assets/work/telemedicine-doctor.webp';
+import telemedicineLanding from '../../../assets/work/telemedicine-landing.webp';
+import telemedicinePatient from '../../../assets/work/telemedicine-patient.webp';
+import telemedicineSearch from '../../../assets/work/telemedicine-search.webp';
 import traceCreators from '../../../assets/work/trace-creators.webp';
 import traceHome from '../../../assets/work/trace-home.webp';
 import traceLiveTv from '../../../assets/work/trace-live-tv.webp';
@@ -34,6 +40,7 @@ const palette = {
   sky: '#3f9bff',
   green: '#2fd48b',
   rose: '#ff6f8b',
+  orange: '#ff8a3d',
 };
 
 const metal = new THREE.MeshStandardMaterial({ color: '#4a5263', metalness: 0.6, roughness: 0.36 });
@@ -484,6 +491,88 @@ export function secretSpace(): Station {
         mesh.position.set((i % 2 ? 1 : -1) * (1.86 + Math.sin(i * 2.4 + t * 3) * 0.14), 0.4 + t * 3, 0.2);
         mesh.rotation.y = time * 0.8 + i;
         mesh.scale.setScalar(Math.max(0.001, 0.26 * ease(t * 5) * ease((1 - t) * 4)));
+      });
+    },
+  };
+}
+
+/** A medicine capsule, half white and half coloured. */
+function capsule(color: string) {
+  const group = new THREE.Group();
+  const whole = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.34, 12, 32), pale);
+  const cap = new THREE.Mesh(new THREE.CapsuleGeometry(0.138, 0.13, 12, 32), glossy(color));
+  cap.position.y = 0.105;
+  whole.castShadow = cap.castShadow = true;
+  group.add(whole, cap);
+  return group;
+}
+
+/** What patients open on the left, what doctors and admins open on the right, and a heartbeat in front. */
+export function telemedicine(): Station {
+  const teal = '#1d9c8a';
+  const group = platform(palette.orange);
+  const patients = display(2.48, 1.55, 0.05, [telemedicineLanding, telemedicineSearch, telemedicinePatient].map(picture), 5);
+  const panels = display(2.48, 1.55, 0.05, [telemedicineAdmin, telemedicineDoctor, telemedicineAppointments].map(picture), 6);
+  [patients, panels].forEach(({ mesh }, i) => {
+    const side = i ? 1 : -1;
+    const monitor = new THREE.Group();
+    mesh.position.z = 0.056;
+    const stand = box(0.2, 0.95, 0.1, metal, 0.04);
+    stand.position.set(-side * 0.3, -1.27, -0.04);
+    monitor.add(box(2.58, 1.65, 0.09, dark, 0.045), mesh, stand);
+    monitor.position.set(side * 1.31, 1.7, -0.45);
+    monitor.rotation.y = -side * 0.09;
+    group.add(monitor);
+  });
+
+  // The heartbeat: a dark wire, and a light that draws the same line over it.
+  const beat = [0, 0, 0.12, 0, 0, -0.12, 0.52, -0.2, 0, 0, 0.16, 0, 0];
+  const line = new THREE.CatmullRomCurve3(
+    [...beat, ...beat].map((y, i) => new THREE.Vector3(-1.35 + (i / (beat.length * 2 - 1)) * 2.7, 0.42 + y, 1.15)),
+    false,
+    'catmullrom',
+    0.12,
+  );
+  const wire = new THREE.Mesh(new THREE.TubeGeometry(line, 260, 0.022, 10), dark);
+  const trace = new THREE.Mesh(new THREE.TubeGeometry(line, 260, 0.034, 10), lit(palette.orange, 1.1));
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), lit(palette.orange, 2.2));
+  const ringsOfTrace = 260;
+  const indices = trace.geometry.index!.count / ringsOfTrace;
+  group.add(wire, trace, spark);
+
+  const cross = new THREE.Group();
+  cross.add(box(0.5, 0.17, 0.17, glossy(teal), 0.05), box(0.17, 0.5, 0.17, glossy(teal), 0.05));
+  const floating = [capsule(teal), cross, capsule(palette.orange)];
+  const spots = [
+    [-1.5, 2.87],
+    [0, 2.93],
+    [1.5, 2.87],
+  ];
+  group.add(...floating);
+  group.rotation.y = 0.5;
+  // The landing page and the admin panel are the first ones seen on every visit.
+  let isNewVisit = true;
+  let start = 0;
+  return {
+    group,
+    enter() {
+      isNewVisit = true;
+    },
+    update(time) {
+      if (isNewVisit) start = time - 0.3;
+      isNewVisit = false;
+      patients.update(time - start);
+      panels.update(time - start);
+      const turn = fract(time / 4.5);
+      const drawn = Math.min(1, turn / 0.82);
+      const shown = Math.floor(drawn * ringsOfTrace);
+      trace.geometry.setDrawRange(0, shown * indices);
+      line.getPointAt(shown / ringsOfTrace, spark.position);
+      spark.scale.setScalar(Math.max(0.001, 1 - ease((turn - 0.82) / 0.1)));
+      floating.forEach((item, i) => {
+        const [x, y] = spots[i];
+        item.position.set(x, y + Math.sin(time * 1.2 + i * 1.9) * 0.07, -0.1);
+        item.rotation.set(0, Math.sin(time * 0.7 + i * 2) * 0.5, item === cross ? 0 : (i ? -1 : 1) * 0.8);
       });
     },
   };

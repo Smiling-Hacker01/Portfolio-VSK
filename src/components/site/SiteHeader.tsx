@@ -6,6 +6,7 @@ const links = [
   { label: 'Work', to: '/#work' },
   { label: 'Experience', to: '/#experience' },
   { label: 'Contact', to: '/#contact' },
+  { label: 'GitHub', to: profile.github },
 ];
 
 export function SiteHeader() {

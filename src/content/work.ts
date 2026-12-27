@@ -1,6 +1,6 @@
 type Work = {
   /** Also the id of the place in the 3D world. */
-  id: 'raghvi' | 'secret-space' | 'billing' | 'streaming' | 'feed';
+  id: 'raghvi' | 'secret-space' | 'telemedicine' | 'billing' | 'streaming' | 'feed';
   label: string;
   color: string;
   headline: string;
@@ -39,6 +39,20 @@ export const work: Work[] = [
       'A photo vault behind your fingerprint, and end-to-end encrypted chat',
     ],
     action: { label: 'See the app', to: '/work/secret-space', style: 'bg-rose' },
+  },
+  {
+    id: 'telemedicine',
+    label: 'Divish Telemedicine, my own product',
+    color: 'text-orange',
+    headline: 'Healthcare, reimagined as a connected digital experience',
+    text: 'One platform for patients, doctors and healthcare operations. I took it from concept to deployment: the design, frontend, backend and infrastructure.',
+    points: [
+      'Patient journey: find a doctor, book, consult, prescriptions',
+      'Doctor workspace: availability, appointments and patients',
+      'Operations: doctor verification, oversight and audit trails',
+      'One ecosystem: role-based access, transactional workflows',
+    ],
+    action: { label: 'Open Divish Telemedicine', to: 'https://divish-telemedicine.vercel.app/', style: 'bg-orange' },
   },
   {
     id: 'billing',
