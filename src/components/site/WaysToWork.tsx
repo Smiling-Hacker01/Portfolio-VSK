@@ -8,7 +8,7 @@ const facts = [
   ['Currently', `${experience[0].title} at ${experience[0].company}`],
   ['Core technologies', 'TypeScript, Node.js, Python, PostgreSQL, React'],
   ['Also works with', 'FastAPI, React Native, Kotlin, AI/LLM integrations'],
-  ['Independent products', 'Raghvi and The Secret Space'],
+  ['Independent products', 'Raghvi, The Secret Space and Divish Telemedicine'],
   ['Work experience', 'Onsite and remote'],
   ['Based in', profile.location],
 ];

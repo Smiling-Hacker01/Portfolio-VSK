@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { billing, cable, core, feed, liveSites, palette, raghvi, secretSpace, streaming, type Station } from './models';
+import { billing, cable, core, feed, liveSites, palette, raghvi, secretSpace, streaming, telemedicine, type Station } from './models';
 
 type Stop = { eye: THREE.Vector3; target: THREE.Vector3 };
 
@@ -13,8 +13,9 @@ const places = {
   billing: { at: new THREE.Vector3(4.9, 0, -0.2), look: [0.62, 0.17, 1], height: 1.32, distance: 6.9 },
   feed: { at: new THREE.Vector3(0, 0.5, -4.9), look: [1, 0.2, 0.95], height: 1.55, distance: 7 },
   streaming: { at: new THREE.Vector3(0, 0.05, 4.9), look: [0.55, 0.16, 1], height: 1.25, distance: 7.4, phone: 10.2 },
+  telemedicine: { at: new THREE.Vector3(-4.9, 0.5, -4.9), look: [0.55, 0.16, 1], height: 1.4, distance: 7.4, phone: 10.2 },
 } as const;
-// Not part of the overview, which shows the five projects.
+// Not part of the overview, which shows the six projects.
 const live = { at: new THREE.Vector3(4.9, 0, -4.9), look: [1, 0.12, 0.9], height: 2.1, distance: 7.6, phone: 10.6 } as const;
 const about = { at: new THREE.Vector3(0, 0, 0), look: [0.88, 0.1, 1], height: 2.2, distance: 7 } as const;
 
@@ -80,13 +81,14 @@ export function createWorld(canvas: HTMLCanvasElement, sections: HTMLElement[]) 
   const foldable = new Map<string, THREE.Group>([['about', middle.group]]);
   const wires: THREE.Group[] = [];
   const byId = new Map<string, Station>();
-  const models = { raghvi, billing, feed, streaming, 'secret-space': secretSpace };
+  const models = { raghvi, billing, feed, streaming, telemedicine, 'secret-space': secretSpace };
   const colors = {
     raghvi: palette.lilac,
     billing: palette.green,
     feed: palette.sky,
     streaming: palette.yellow,
     'secret-space': palette.rose,
+    telemedicine: palette.orange,
   };
   for (const id of Object.keys(places) as (keyof typeof places)[]) {
     const station = models[id]();

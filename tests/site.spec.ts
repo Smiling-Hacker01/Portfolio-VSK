@@ -91,7 +91,7 @@ test('the phone menu opens, closes with Escape and leads to a section', async ({
   await menu.getByRole('link', { name: 'Experience' }).click();
   await expect(page).toHaveURL('/#experience');
   await expect(menu).toBeHidden();
-  await expect(page.getByRole('heading', { name: 'Experience' })).toBeInViewport();
+  await expect(page.getByRole('heading', { name: 'Experience', exact: true })).toBeInViewport();
 });
 
 test('opening a case study moves focus to its heading', async ({ page }) => {
